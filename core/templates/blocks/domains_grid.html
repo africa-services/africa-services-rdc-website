@@ -1,0 +1,18 @@
+{% load site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    <div class="domains">
+      {% for d in value.items %}
+      <a href="{{ d.link.href }}" class="domain reveal{{ forloop.counter0|delay_class }}">
+        {% if d.number %}<span class="domain__num">{{ d.number }}</span>{% endif %}
+        <span class="domain__icon"><i data-lucide="{{ d.icon }}"></i></span>
+        {% if d.small %}<small>{{ d.small }}</small>{% endif %}
+        <h3>{{ d.title }}</h3>
+        <p>{{ d.text }}</p>
+        {% if d.link.label %}<span class="link-arrow">{{ d.link.label }} <i data-lucide="arrow-right"></i></span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

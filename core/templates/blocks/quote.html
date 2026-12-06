@@ -1,0 +1,10 @@
+{% load wagtailimages_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container quote-block reveal">
+    {% image value.image fill-600x600 alt=value.image_alt loading="lazy" %}
+    <div>
+      <blockquote>{{ value.quote }}</blockquote>
+      <cite><b>{{ value.author }}</b>{% if value.role %} · {{ value.role }}{% endif %}</cite>
+    </div>
+  </div>
+</section>

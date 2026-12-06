@@ -1,0 +1,9 @@
+{% load site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container" style="max-width:860px">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    <div class="faq">
+      {% for q in value.items %}<details{% if forloop.first and value.first_open %} open{% endif %}><summary>{{ q.question }}</summary><p>{{ q.answer|linebreaksbr }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>

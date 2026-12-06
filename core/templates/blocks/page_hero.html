@@ -1,0 +1,10 @@
+{% load wagtailimages_tags %}
+<section class="page-hero"{% if value.compact %} style="min-height:clamp(320px,44vh,440px)"{% endif %}>
+  {% image value.image width-1800 class="page-hero__img" alt="" aria-hidden="true" %}
+  <div class="container">
+    {% include "blocks/_breadcrumb.html" %}
+    {% if value.eyebrow %}<span class="eyebrow">{{ value.eyebrow }}</span>{% endif %}
+    <h1>{% for line in value.title_lines %}<span class="mark{% if line.orange %} mark--orange{% endif %}">{{ line.text }}</span>{% if not forloop.last %}<br>{% endif %}{% endfor %}</h1>
+    {% if value.intro %}<p>{{ value.intro }}</p>{% endif %}
+  </div>
+</section>

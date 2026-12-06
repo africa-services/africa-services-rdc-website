@@ -1,0 +1,34 @@
+{% load wagtailimages_tags site_tags %}
+<section class="hero">
+  <svg class="hero__burst" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ffb184" stroke-width="1.2"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="15" y1="15" x2="85" y2="85"/><line x1="85" y1="15" x2="15" y2="85"/><line x1="31" y1="2" x2="69" y2="98"/><line x1="69" y1="2" x2="31" y2="98"/><line x1="2" y1="31" x2="98" y2="69"/><line x1="2" y1="69" x2="98" y2="31"/></g><circle cx="50" cy="50" r="6" fill="#ffb184"/></svg>
+  <div class="container">
+    <div class="hero__grid">
+      <div class="reveal">
+        {% if value.eyebrow %}<span class="eyebrow">{{ value.eyebrow }}</span>{% endif %}
+        <h1>{{ value.title_before }}{% if value.title_accent %} <span class="accent">{{ value.title_accent }}</span>{% endif %}{% if value.title_after %} {{ value.title_after }}{% endif %}</h1>
+        {% if value.text %}<p class="hero__text">{{ value.text }}</p>{% endif %}
+        {% if value.buttons %}<div class="hero__actions">{% for b in value.buttons %}{% include "blocks/_button.html" %}{% endfor %}</div>{% endif %}
+      </div>
+      <div class="hero__media reveal reveal-d2">
+        <div class="hero__photo">{% image value.image width-1600 alt=value.image_alt fetchpriority="high" %}</div>
+        {% if value.badge_title %}
+        <div class="hero__badge">
+          {% if value.badge_icon %}<span class="ic"><i data-lucide="{{ value.badge_icon }}"></i></span>{% endif %}
+          <span><strong>{{ value.badge_title }}</strong>{% if value.badge_subtitle %}<small>{{ value.badge_subtitle }}</small>{% endif %}</span>
+        </div>
+        {% endif %}
+        <div class="hero__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    {% if value.quote %}
+    <div class="hero__bottom"><div></div><p class="hero__quote reveal">{{ value.quote }}</p></div>
+    {% endif %}
+    {% if value.stats %}
+    <div class="stats-band">
+      <div class="stats{% if value.stats|length == 3 %} stats--3{% endif %}">
+        {% for st in value.stats %}{% include "blocks/_stat.html" %}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,1 @@
+{% load site_tags %}<div class="reveal{{ forloop.counter0|delay_class }}"><div class="stat__num" data-count="{{ st.number }}"{% if st.prefix %} data-prefix="{{ st.prefix }}"{% endif %}{% if st.suffix %} data-suffix="{{ st.suffix }}"{% endif %}>{{ st.prefix }}{{ st.number|fr_number }}{{ st.suffix }}</div><div class="stat__label">{{ st.label }}</div></div>

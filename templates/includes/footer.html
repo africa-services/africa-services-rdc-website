@@ -1,0 +1,39 @@
+{% load wagtailcore_tags %}{% with s=settings.core.SiteSettings %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="logo" aria-label="{{ s.name }} — accueil">
+          {% include "includes/logo.html" %}
+          <span class="logo__text"><span class="logo__name">{{ s.name }}</span>{% if s.logo_subtitle %}<span class="logo__sub">{{ s.logo_subtitle }}</span>{% endif %}</span>
+        </a>
+        {% if s.footer_about %}<p class="footer-about">{{ s.footer_about }}</p>{% endif %}
+        {% if s.slogan_fr %}<p class="footer-slogan">« {{ s.slogan_fr }} »</p>{% endif %}
+        <div class="socials">{% include "includes/socials.html" %}</div>
+      </div>
+      {% for col in s.footer_columns %}
+      <div>
+        <h4>{{ col.value.title }}</h4>
+        <ul>
+          {% for link in col.value.links %}<li><a href="{{ link.href }}">{{ link.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          {% if s.address %}<li><i data-lucide="map-pin"></i><span>{{ s.address }}</span></li>{% endif %}
+          {% if s.phone %}<li><i data-lucide="phone"></i><a href="tel:{{ s.phone_link }}">{{ s.phone }}</a></li>{% endif %}
+          {% if s.email %}<li><i data-lucide="mail"></i><a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{% endif %}
+        </ul>
+        {% if s.donate_page %}<div style="margin-top:24px"><a href="{% pageurl s.donate_page %}" class="btn btn--primary btn--sm">{{ s.donate_label }}</a></div>{% endif %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} {{ s.name }} ({{ s.short_name }}). Tous droits réservés.</span>
+      <span>{% if s.credits_page %}<a href="{% pageurl s.credits_page %}">Crédits photos</a>{% endif %}{% if s.credits_page and s.contact_page %} · {% endif %}{% if s.contact_page %}<a href="{% pageurl s.contact_page %}">Nous écrire</a>{% endif %}</span>
+    </div>
+  </div>
+</footer>
+{% if s.donate_page and page.pk != s.donate_page_id %}<a href="{% pageurl s.donate_page %}" class="btn btn--primary fab-donate" id="fab-donate"><i data-lucide="heart"></i>{{ s.donate_label }}</a>{% endif %}
+{% endwith %}

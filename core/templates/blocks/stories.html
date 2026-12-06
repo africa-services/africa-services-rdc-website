@@ -1,0 +1,24 @@
+{% load wagtailimages_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    {% if value.link.href and value.link.href != "#" %}<a href="{{ value.link.href }}" class="story reveal"{% if not value.head.title %} style="margin-top:6px"{% endif %}>{% else %}<div class="story reveal">{% endif %}
+      {% image value.image width-1800 alt=value.image_alt loading="lazy" %}
+      <div class="story__content">
+        {% if value.kicker %}<span class="story__kicker">{{ value.kicker }}</span>{% endif %}
+        <h3>{% for line in value.title_lines %}<span class="mark">{{ line }}</span>{% if not forloop.last %}<br>{% endif %}{% endfor %}</h3>
+        {% if value.text %}<p><span class="mark">{{ value.text }}</span></p>{% endif %}
+      </div>
+    {% if value.link.href and value.link.href != "#" %}</a>{% else %}</div>{% endif %}
+    {% if value.small_stories %}
+    <div class="stories-row">
+      {% for st in value.small_stories %}
+      {% if st.link.href and st.link.href != "#" %}<a href="{{ st.link.href }}" class="story story--sm reveal{{ forloop.counter0|delay_class:3 }}">{% else %}<div class="story story--sm reveal{{ forloop.counter0|delay_class:3 }}">{% endif %}
+        {% image st.image width-900 alt=st.image_alt loading="lazy" %}
+        <div class="story__content">{% if st.kicker %}<span class="story__kicker">{{ st.kicker }}</span>{% endif %}<h3><span class="mark">{{ st.title }}</span></h3></div>
+      {% if st.link.href and st.link.href != "#" %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

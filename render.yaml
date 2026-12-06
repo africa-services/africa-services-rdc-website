@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: africa-services
+    runtime: python
+    plan: starter            # un disque persistant exige une offre payante
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    # Le disque n'est monté qu'au démarrage : migrations et contenu initial se font ici.
+    startCommand: python manage.py migrate --noinput && python manage.py seed_site && gunicorn asm.wsgi:application --workers 2 --timeout 120
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DJANGO_SETTINGS_MODULE
+        value: asm.settings.production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////var/data/db.sqlite3
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: SERVE_MEDIA
+        value: "1"

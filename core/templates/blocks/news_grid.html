@@ -1,0 +1,48 @@
+{% load wagtailcore_tags wagtailimages_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    {% if value.display == "mosaic" %}
+    <div class="news-grid">
+      {% for a in items %}
+      {% if forloop.counter == 1 %}
+      <a href="{% pageurl a %}" class="news news--feature reveal" style="background:#fff">
+        {% if a.image %}<div class="news__media">{% image a.image width-1000 alt=a.title loading="lazy" %}</div>{% endif %}
+        {% include "blocks/_news_body.html" %}
+      </a>
+      {% elif forloop.counter == 2 %}
+      <a href="{% pageurl a %}" class="news news--text reveal reveal-d1">{% include "blocks/_news_body.html" %}</a>
+      {% elif forloop.counter == 3 %}
+      <a href="{% pageurl a %}" class="news reveal reveal-d2" style="background:#fff">
+        {% if a.image %}<div class="news__media">{% image a.image fill-700x440 alt=a.title loading="lazy" %}</div>{% endif %}
+        {% include "blocks/_news_body.html" %}
+      </a>
+      {% else %}
+      <a href="{% pageurl a %}" class="news reveal reveal-d3" style="background:#fff;grid-column:span 2">
+        <div class="news__body" style="flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap">
+          <span class="news__label{% if a.label_orange %} news__label--orange{% endif %}">{{ a.label }}</span>
+          <h3 style="flex:1;min-width:220px">{{ a.title }}</h3>
+          <div class="news__date"><span>{{ a.date|date:"j b Y" }}</span></div>
+        </div>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    {% if value.show_filters %}
+    <div class="filters" data-filters="news-{{ block.id|default:'all' }}" role="group" aria-label="Filtrer les actualités">
+      <button class="filter is-active" data-cat="all" aria-pressed="true">Tout <span class="count"></span></button>
+      {% for key, label in filters %}<button class="filter" data-cat="{{ key }}" aria-pressed="false">{{ label }} <span class="count"></span></button>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="cards-3"{% if value.show_filters %} data-filter-group="news-{{ block.id|default:'all' }}"{% endif %}>
+      {% for a in items %}
+      <a href="{% pageurl a %}" class="news" style="background:#fff" data-filter-item data-cat="{{ a.category }}">
+        {% if a.image %}<div class="news__media">{% image a.image fill-700x440 alt=a.title loading="lazy" %}</div>{% endif %}
+        {% include "blocks/_news_body.html" %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

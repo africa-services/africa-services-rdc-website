@@ -1,16 +1,14 @@
 /* Carte des zones d'intervention (Leaflet + OpenStreetMap).
-   Modifiez la liste ZONES pour refléter vos zones réelles. */
-const ZONES = [
-  { name: "Nord-Kivu", city: "Goma, Beni, Rutshuru", lat: -1.6792, lng: 29.2228, people: "21 000", focus: "Urgence · SPS · Éducation" },
-  { name: "Sud-Kivu", city: "Bukavu, Uvira, Minova", lat: -2.5083, lng: 28.8608, people: "15 500", focus: "SPS · Leadership · Moyens de subsistance" },
-  { name: "Ituri", city: "Bunia", lat: 1.5594, lng: 30.2522, people: "4 800", focus: "Urgence · Éducation" },
-  { name: "Maniema", city: "Kindu", lat: -2.9437, lng: 25.9224, people: "1 900", focus: "Développement socio-économique" },
-];
+   Les zones se modifient dans l'admin : Contenus du site > Zones de la carte. */
+const ZONES = (() => {
+  const el = document.getElementById("zones-data");
+  try { return el ? JSON.parse(el.textContent) : []; } catch (e) { return []; }
+})();
 
 document.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("zones-map");
   const list = document.getElementById("zone-list");
-  if (!el || !list) return;
+  if (!el || !list || !ZONES.length) return;
 
   list.innerHTML = ZONES.map(
     (z, i) => `<button class="zone" data-i="${i}"><span class="zone__dot"></span><span><strong>${z.name}</strong><small>${z.city}</small></span><span class="zone__num">${z.people}</span></button>`

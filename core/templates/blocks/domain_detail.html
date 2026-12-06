@@ -1,0 +1,17 @@
+{% load wagtailimages_tags %}
+<section class="domain-block is-{{ value.background }}"{% if value.anchor %} id="{{ value.anchor }}"{% endif %}>
+  <div class="container split{% if value.reverse %} split--reverse{% endif %}">
+    <div class="reveal">
+      {% if value.number_label %}<span class="domain-block__num">{{ value.number_label }}</span>{% endif %}
+      <h2>{{ value.title }}{% if value.title_en %}<span class="en">{{ value.title_en }}</span>{% endif %}</h2>
+      {% if value.lead %}<p class="lead">{{ value.lead }}</p>{% endif %}
+      {% if value.objective %}<div class="objective"><strong>Objectif</strong>{{ value.objective }}</div>{% endif %}
+      {% if value.pills %}<ul class="pill-list">{% for p in value.pills %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+      {% include "blocks/_button.html" with b=value.button %}
+    </div>
+    <div class="split__media reveal reveal-d1">
+      {% image value.image width-1200 alt=value.image_alt loading="lazy" %}
+      {% if value.float_title %}<div class="float-card"><strong>{{ value.float_title }}</strong>{% if value.float_text %}<span>{{ value.float_text }}</span>{% endif %}</div>{% endif %}
+    </div>
+  </div>
+</section>

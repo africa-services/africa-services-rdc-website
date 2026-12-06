@@ -1,0 +1,37 @@
+{% load wagtailimages_tags %}
+<section class="hero" style="padding-bottom:clamp(56px,8vw,100px)">
+  <div class="container donate-layout">
+    <div class="reveal">
+      {% include "blocks/_breadcrumb.html" %}
+      {% if value.eyebrow %}<span class="eyebrow">{{ value.eyebrow }}</span>{% endif %}
+      <h1 style="font-size:clamp(2.4rem,5vw,4.2rem)">{{ value.title_before }}{% if value.pill_image %}{% image value.pill_image fill-400x200 as pill %} <span class="hero__pill" style="background-image:url('{{ pill.url }}')" aria-hidden="true"></span>{% endif %}{% if value.title_accent %} <span class="accent">{{ value.title_accent }}</span>{% endif %}{% if value.title_after %} {{ value.title_after }}{% endif %}</h1>
+      {% if value.text %}<p class="hero__text">{{ value.text }}</p>{% endif %}
+      {% if value.impact_rows %}
+      <div class="impact-table">
+        {% for row in value.impact_rows %}<div class="impact-row"><b>{{ row.amount }}</b><p>{{ row.text }}</p></div>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="donate-box reveal reveal-d1" data-donate data-default="{{ value.default_amount }}">
+      {{ impacts|json_script:"donate-impacts" }}
+      <h2 style="font-size:1.7rem;color:var(--ink)">{{ value.box_title }}</h2>
+      <div class="seg" role="group" aria-label="Fréquence du don">
+        <button type="button" class="is-active" data-freq="once" aria-pressed="true">{{ value.once_label }}</button>
+        <button type="button" data-freq="monthly" aria-pressed="false">{{ value.monthly_label }}</button>
+      </div>
+      <div class="amounts" role="group" aria-label="Montant">
+        {% for a in value.amounts %}<button type="button" class="amount{% if a.amount == value.default_amount %} is-active{% endif %}" data-amount="{{ a.amount }}">{{ a.amount }} $</button>{% endfor %}
+      </div>
+      <div class="field"><label for="custom-amount">Autre montant (USD)</label><input id="custom-amount" type="number" min="1" inputmode="numeric" placeholder="Ex. 75"></div>
+      {% if value.causes %}
+      <div class="field" style="margin-top:14px"><label for="d-cause">Affecter mon don à</label>
+        <select id="d-cause">{% for c in value.causes %}<option>{{ c }}</option>{% endfor %}</select>
+      </div>
+      {% endif %}
+      <div class="impact-note"><i data-lucide="sparkles"></i><span data-impact></span></div>
+      <a href="{{ value.button.href }}" class="btn btn--primary btn--block" data-total>Donner {{ value.default_amount }} $</a>
+      {% if value.payment_methods %}<div class="pay-methods">{% for m in value.payment_methods %}<span>{{ m }}</span>{% endfor %}</div>{% endif %}
+      {% if value.secure_note %}<div class="secure"><i data-lucide="lock"></i>{{ value.secure_note }}</div>{% endif %}
+    </div>
+  </div>
+</section>

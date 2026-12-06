@@ -1,0 +1,11 @@
+{% load wagtailadmin_tags %}{# Logo ASM : remplace le logo Wagtail partout dans l'admin (connexion, 404, barre d'outils). #}
+{% spaceless %}
+{% if wordmark %}
+<span class="asm-brand asm-brand--wordmark {{ classname }}">
+  {% include "includes/logo.html" %}
+  <span class="asm-brand__text"><strong>Africa Services Mission</strong></span>
+</span>
+{% else %}
+<span class="asm-brand {{ classname }}" aria-hidden="true">{% include "includes/logo.html" %}</span>
+{% endif %}
+{% endspaceless %}

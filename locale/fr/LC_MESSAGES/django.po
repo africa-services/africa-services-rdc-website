@@ -1,0 +1,103 @@
+# Traductions ASM : retire la marque « Wagtail » de l'administration.
+# Fichier généré par scripts/brand_admin_translations.py : ne pas modifier à la main.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Wagtail admin"
+msgstr "Administration ASM"
+
+msgid "Can access Wagtail admin"
+msgstr "Peut accéder à l'administration"
+
+msgid "Go to Wagtail admin"
+msgstr "Aller à l’administration"
+
+msgid "Wagtail %(current_version)s editor guide"
+msgstr "Guide de l'éditeur"
+
+msgid "Wagtail upgrade available"
+msgstr "Mise à jour disponible"
+
+msgid "Things in Wagtail %(version)s have changed!"
+msgstr "Il y a du nouveau !"
+
+msgid "Don't worry, we've got your back. Check out the <a class=\"w-whats-new__link\" href=\"%(editor_guide_link)s\" target=\"_blank\" rel=\"noreferrer\">Wagtail Editor Guide</a> to get the low down on what's changed and some exciting new features!"
+msgstr "Pas de panique, le <a class=\"w-whats-new__link\" href=\"%(editor_guide_link)s\" target=\"_blank\" rel=\"noreferrer\">guide du rédacteur</a> est là pour vous aider et vous faire découvrir ce qui est nouveau et ce qui a changé."
+
+msgid "The root level is where you can add new sites to your Wagtail installation. Pages created here will not be accessible at any URL until they are associated with a site."
+msgstr "Le niveau racine est l'emplacement où vous pouvez ajouter des sites à votre installation. Les pages créées ici ne seront accessibles par aucune URL tant qu'elles ne seront pas associées à un site."
+
+msgid "JavaScript is required to use Wagtail, but it is currently disabled.<br /> Here are the <a href=\"https://www.enable-javascript.com/\" target=\"_blank\" rel=\"noreferrer\">instructions how to enable JavaScript in your web browser</a>."
+msgstr "JavaScript est nécessaire pour utiliser l'administration, mais est actuellement désactivé.<br />Voici les <a href=\"https://www.enable-javascript.com/\" target=\"_blank\" rel=\"noreferrer\">instructions à suivre pour activer JavaScript dans votre navigateur</a>."
+
+msgid "View Wagtail quick actions"
+msgstr "Voir les actions rapides"
+
+msgid "What's new in Wagtail %(version)s"
+msgstr "Nouveautés"
+
+msgid "Wagtail forms"
+msgstr "Formulaires"
+
+msgid "Wagtail redirects"
+msgstr "Règles de Redirections"
+
+msgid "Wagtail search promotions"
+msgstr "Promotions de recherche"
+
+msgid "Wagtail simple translation"
+msgstr "Traduction Simple"
+
+msgid "Wagtail style guide"
+msgstr "Guide typographique"
+
+msgid "Wagtail table block"
+msgstr "Bloc « tableau »"
+
+msgid "Wagtail documents"
+msgstr "Documents"
+
+msgid "Wagtail embeds"
+msgstr "Intégrations"
+
+msgid "Wagtail images"
+msgstr "Images"
+
+msgid "Wagtail API v2"
+msgstr "API v2"
+
+msgid "Wagtail core"
+msgstr "Noyau"
+
+msgid "Wagtail frontend cache"
+msgstr "Cache front-end"
+
+msgid "Wagtail routablepage"
+msgstr "routable page"
+
+msgid "Wagtail sitemaps"
+msgstr "Plan du site"
+
+msgid "Members of the chosen Wagtail Groups can approve this task"
+msgstr "Les membres des groupes sélectionnés peuvent approuver cette tâche"
+
+msgid "Wagtail locales"
+msgstr "Régions"
+
+msgid "Wagtail search"
+msgstr "Recherche"
+
+msgid "Wagtail sites"
+msgstr "Sites"
+
+msgid "Wagtail snippets"
+msgstr "Fragments"
+
+msgid "Wagtail users"
+msgstr "Utilisateurs"
+
+msgid "Enable custom keyboard shortcuts specific to Wagtail."
+msgstr "Activer les raccourcis claviers personnalisés spécifiques à l'administration."

@@ -1,0 +1,12 @@
+{% load wagtailimages_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    <div class="cta reveal">
+      {% image value.image width-1600 alt="" aria-hidden="true" loading="lazy" %}
+      <div class="cta__inner">
+        <div class="on-dark">{% if value.eyebrow %}<span class="eyebrow">{{ value.eyebrow }}</span>{% endif %}<h2>{{ value.title }}</h2>{% if value.text %}<p>{{ value.text }}</p>{% endif %}</div>
+        <div class="cta__actions">{% for b in value.buttons %}{% include "blocks/_button.html" %}{% endfor %}</div>
+      </div>
+    </div>
+  </div>
+</section>

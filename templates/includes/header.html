@@ -1,0 +1,37 @@
+{% load site_tags wagtailcore_tags %}{% with s=settings.core.SiteSettings %}{% main_menu as menu %}
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__left">
+      {% if s.phone %}<span><i data-lucide="phone"></i><a href="tel:{{ s.phone_link }}">{{ s.phone }}</a></span>{% endif %}
+      {% if s.email %}<span class="hide-md"><i data-lucide="mail"></i><a href="mailto:{{ s.email }}">{{ s.email }}</a></span>{% endif %}
+    </div>
+    <div class="topbar__right">
+      {% if s.slogan_en %}<span class="slogan">{{ s.slogan_en }}</span>{% endif %}
+      {% if s.involve_page %}<a href="{% pageurl s.involve_page %}">{{ s.involve_label }}</a>{% endif %}
+    </div>
+  </div>
+</div>
+<header class="site-header" id="site-header">
+  <div class="container">
+    <a href="/" class="logo" aria-label="{{ s.name }} — accueil">
+      {% include "includes/logo.html" %}
+      <span class="logo__text"><span class="logo__name logo__name--acronym">{{ s.short_name }}</span></span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">{% for item in menu %}<a href="{{ item.url }}"{% if item.active %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+    <div class="header-actions">
+      {% if s.involve_page %}<a href="{% pageurl s.involve_page %}" class="btn btn--outline btn--sm">{{ s.involve_button_label }}</a>{% endif %}
+      {% if s.donate_page %}<a href="{% pageurl s.donate_page %}" class="btn btn--primary btn--sm"><i data-lucide="heart"></i>{{ s.donate_label }}</a>{% endif %}
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav aria-label="Navigation mobile">{% for item in menu %}<a href="{{ item.url }}"{% if item.active %} class="is-active"{% endif %}>{{ item.label }}<i data-lucide="arrow-up-right"></i></a>{% endfor %}</nav>
+  <div class="drawer__cta">
+    {% if s.donate_page %}<a href="{% pageurl s.donate_page %}" class="btn btn--primary btn--block">{{ s.donate_label }}</a>{% endif %}
+    {% if s.involve_page %}<a href="{% pageurl s.involve_page %}" class="btn btn--ghost btn--block">{{ s.involve_label }} / {{ s.involve_button_label }}</a>{% endif %}
+  </div>
+  <div class="drawer__meta">{{ s.address }}<br>{{ s.phone }}{% if s.phone and s.email %} · {% endif %}{{ s.email }}</div>
+</div>
+{% endwith %}

@@ -1,0 +1,19 @@
+{% load wagtailimages_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container split">
+    <div class="reveal">
+      {% if value.eyebrow %}<span class="eyebrow">{{ value.eyebrow }}</span>{% endif %}
+      <h2>{{ value.title }}</h2>
+      {% if value.lead %}<p class="lead">{{ value.lead }}</p>{% endif %}
+      {% if value.stats %}
+      <div class="stats" style="grid-template-columns:repeat({{ value.stats|length }},1fr);margin:28px 0 32px">
+        {% for st in value.stats %}<div><div class="stat__num" style="color:var(--orange-600)">{{ st.value }}</div><div class="stat__label" style="color:var(--muted)">{{ st.label }}</div></div>{% endfor %}
+      </div>
+      {% endif %}
+      <a href="{% if value.document %}{{ value.document.url }}{% else %}#{% endif %}" class="btn btn--primary"><i data-lucide="download"></i>{{ value.button_label }}</a>
+    </div>
+    <div class="split__media reveal reveal-d1">
+      {% image value.image width-1000 alt=value.image_alt loading="lazy" style="aspect-ratio:4/5;max-height:560px" %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+{% load site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    <iframe class="map-frame reveal" title="{{ value.title }}" loading="lazy" src="{{ value.embed_url }}"></iframe>
+  </div>
+</section>

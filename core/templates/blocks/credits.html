@@ -1,0 +1,10 @@
+<section class="section">
+  <div class="container" style="max-width:960px">
+    {% include "blocks/_breadcrumb.html" with muted=True %}
+    <h1 style="font-size:clamp(2.2rem,4vw,3.2rem)">{{ value.title }}</h1>
+    {% if value.intro %}<p class="lead">{{ value.intro }}</p>{% endif %}
+    <ul class="credits-list">
+      {% for c in value.items %}<li><b>{{ c.filename }}</b> — {{ c.author }}, <a href="{{ c.url }}" rel="noopener">Wikimedia Commons</a> ({{ c.license }})</li>{% endfor %}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+{% load wagtailimages_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    {% if value.show_filters %}
+    <div class="filters" data-filters="projects-{{ block.id|default:'all' }}" role="group" aria-label="Filtrer les projets">
+      <button class="filter is-active" data-cat="all" aria-pressed="true">Tous <span class="count"></span></button>
+      {% for key, label in filters %}<button class="filter" data-cat="{{ key }}" aria-pressed="false">{% if key == 'ongoing' %}En cours{% elif key == 'done' %}Achevés{% else %}Planifiés{% endif %} <span class="count"></span></button>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="cards-3"{% if value.show_filters %} data-filter-group="projects-{{ block.id|default:'all' }}"{% endif %}>
+      {% for p in items %}
+      <article class="card{% if not value.show_filters %} reveal{{ forloop.counter0|delay_class:3 }}{% endif %}" data-filter-item data-cat="{{ p.status }}">
+        <div class="card__media">
+          {% if p.image %}{% image p.image fill-800x550 alt=p.image_alt loading="lazy" %}{% endif %}
+          <span class="card__tag">{{ p.domain }}</span>
+          {% if value.card_style == "full" %}<span class="card__status {{ p.status_class }}">{{ p.get_status_display }}</span>{% endif %}
+        </div>
+        <div class="card__body">
+          <div class="card__meta">{% if p.location %}<span><i data-lucide="map-pin"></i>{{ p.location }}</span>{% endif %}{% if p.period and value.card_style == "full" %}<span><i data-lucide="calendar"></i>{{ p.period }}</span>{% endif %}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{% if value.card_style == "compact" and p.home_summary %}{{ p.home_summary }}{% else %}{{ p.summary }}{% endif %}</p>
+          {% if p.goal %}
+          <div class="progress">
+            <div class="progress__bar{% if p.is_funded %} progress__bar--done{% endif %}" data-value="{{ p.percent }}"><i></i></div>
+            <div class="progress__info"><span>Collecté <strong>{{ p.raised|fr_number }} $</strong></span><span>{% if p.is_funded %}Objectif atteint{% else %}Objectif {{ p.goal|fr_number }} ${% endif %}</span></div>
+          </div>
+          {% endif %}
+          <div class="card__foot">
+            {% if value.card_style == "compact" %}
+              {% if p.is_funded %}<span class="link-arrow" style="color:var(--green)">Financé à 100 %</span>{% else %}<span class="link-arrow">{{ p.percent }} %</span>{% endif %}
+            {% else %}
+              <span class="card__meta" style="margin:0">{% if p.beneficiaries %}<span><i data-lucide="users"></i>{{ p.beneficiaries }}</span>{% endif %}</span>
+            {% endif %}
+            <a href="{{ p.button_href }}" class="btn {% if p.status == 'done' %}btn--outline{% else %}btn--primary{% endif %} btn--sm">{{ p.button_label }}</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

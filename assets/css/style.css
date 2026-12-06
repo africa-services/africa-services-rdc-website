@@ -1,5 +1,5 @@
 /* =========================================================
-   Africa Services RDC — design system
+   Africa Services Mission — design system
    Inspiration : NRC (éditorial, photo plein cadre, titres
    surlignés) × CareClub (chaleur brun/orange, pilules, cartes)
    ========================================================= */
@@ -586,3 +586,22 @@ a.contact-card:hover { border-color: var(--orange); }
   .split__media .float-card { right: 12px; bottom: -20px; }
   .domain { min-height: 0; }
 }
+
+/* ---------- Ajouts Wagtail ---------- */
+.domain-block.is-white { background: var(--white); }
+.domain-block.is-cream { background: var(--cream); }
+.rich-text { font-size: 1.05rem; color: var(--ink-2); }
+.rich-text h2, .rich-text h3 { margin-top: 1.4em; color: var(--ink); }
+.rich-text a { color: var(--orange-600); text-decoration: underline; }
+.rich-text img { border-radius: var(--radius); height: auto; margin: 24px 0; }
+.link-arrow svg[data-lucide="arrow-left"], .link-arrow .lucide-arrow-left { order: -1; }
+.edit-page {
+  position: fixed; left: 18px; bottom: 18px; z-index: 120;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--brown-800); color: #fff; font-weight: 600; font-size: .86rem;
+  padding: 10px 16px; border-radius: var(--pill); box-shadow: var(--shadow);
+}
+.edit-page:hover { background: var(--orange-600); }
+.edit-page svg { width: 16px; height: 16px; }
+.field ul.errorlist { margin: 0; padding: 0; list-style: none; color: #c2410c; font-size: .8rem; }
+.field input[type=radio], .field input[type=checkbox] { width: auto; min-height: 0; }

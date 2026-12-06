@@ -1,0 +1,11 @@
+{% if value.eyebrow %}<span class="eyebrow">{{ value.eyebrow }}</span>{% endif %}
+{% if value.title %}<h2>{{ value.title }}</h2>{% endif %}
+<div class="contact-cards">
+  {% for c in value.cards %}
+  {% if c.link %}<a class="contact-card" href="{{ c.link }}">{% else %}<div class="contact-card">{% endif %}<span class="ic"><i data-lucide="{{ c.icon }}"></i></span><div><small>{{ c.label }}</small><strong>{{ c.value|linebreaksbr }}</strong></div>{% if c.link %}</a>{% else %}</div>{% endif %}
+  {% endfor %}
+</div>
+{% if value.socials_title %}{% with s=settings.core.SiteSettings %}
+<h3 style="font-size:1.1rem">{{ value.socials_title }}</h3>
+<div class="socials" style="color:var(--ink)">{% include "includes/socials.html" %}</div>
+{% endwith %}{% endif %}

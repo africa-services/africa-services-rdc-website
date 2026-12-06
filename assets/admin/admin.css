@@ -1,0 +1,180 @@
+/* =========================================================
+   Administration ASM — reprend les couleurs et polices
+   du site (brun / orange, Archivo + Inter).
+   ========================================================= */
+:root, [dir=ltr], [dir=rtl] {
+  /* brun #533526 : barre latérale, titres */
+  --w-color-primary-hue: 20;
+  --w-color-primary-saturation: 37%;
+  --w-color-primary-lightness: 23.7%;
+  /* orange foncé (contraste AA sur blanc) : boutons, liens */
+  --w-color-secondary-hue: 21.7;
+  --w-color-secondary-saturation: 89.5%;
+  --w-color-secondary-lightness: 38%;
+  --w-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --asm-orange: #f26a1b;
+  --asm-orange-600: #d9560c;
+  --asm-brown-900: #2a1a12;
+  --asm-brown-800: #3b261b;
+  --asm-cream: #fbf4ee;
+  --asm-line: #eadfd5;
+}
+:root:not(.w-theme-dark) {
+  /* Textes bien contrastés (brun très foncé plutôt que gris) */
+  --w-color-text-context: #1d1612;
+  --w-color-text-label: #2a1a12;
+  --w-color-text-meta: #5c4f46;
+  --w-color-text-placeholder: #8a7d74;
+  --w-color-text-link-default: #b84a0b;
+  --w-color-text-link-hover: #2a1a12;
+  --w-color-border-field-default: #cbbdb1;
+  --w-color-border-field-hover: #f26a1b;
+  --w-color-surface-field: #fff;
+  --w-color-surface-page: #fff;
+  --w-color-surface-header: var(--asm-cream);
+  --w-color-surface-dashboard-panel: var(--asm-cream);
+  --w-color-border-furniture: var(--asm-line);
+  --w-color-focus: var(--asm-orange);
+}
+.w-theme-dark { --w-color-focus: var(--asm-orange); }
+
+/* Titres en Archivo, comme le site */
+h1, h2, h3, .w-header__title, .w-dashboard h1, .sidebar-menu-item__label, .w-panel__heading {
+  font-family: "Archivo", "Inter", system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+
+/* Boutons en pilule, comme sur le site */
+.button, .w-dropdown__toggle, .button-small { border-radius: 999px; }
+.button:not(.button-secondary):not(.no):not(.serious):not(.w-dropdown__toggle--icon) { box-shadow: 0 8px 20px -12px rgba(217, 86, 12, .8); }
+
+/* Barre latérale : brun foncé + accent orange */
+.sidebar, .sidebar-loading { --w-color-surface-menus: var(--asm-brown-800); }
+.sidebar-menu-item--active > .sidebar-menu-item__link,
+.sidebar-menu-item__link[aria-current="page"] { box-shadow: inset 4px 0 0 var(--asm-orange); }
+
+/* Logo ASM dans la barre latérale */
+.asm-sidebar-logo { display: grid; place-items: center; width: 100%; height: 100%; }
+.asm-sidebar-logo .logo__mark { width: 100%; height: 100%; max-width: 64px; max-height: 64px; }
+.sidebar__collapse-toggle + * .asm-sidebar-logo .logo__mark { max-width: 40px; }
+
+/* Logo générique (404, barre d'outils) */
+.asm-brand { display: inline-flex; align-items: center; gap: 12px; }
+.asm-brand .logo__mark { width: 48px; height: 48px; flex-shrink: 0; }
+.asm-brand__text { display: flex; flex-direction: column; line-height: 1; text-align: start; }
+.asm-brand__text strong { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--asm-brown-900); }
+.asm-brand__text small { font-size: .68rem; font-weight: 700; letter-spacing: .22em; color: var(--asm-orange-600); margin-top: 6px; }
+.w-userbar-icon.asm-brand .logo__mark, .page404__logo .logo__mark { width: 100%; height: 100%; }
+
+/* ---------- Page de connexion ---------- */
+.asm-login {
+  background:
+    linear-gradient(100deg, rgba(42, 26, 18, .94) 15%, rgba(83, 53, 38, .72) 55%, rgba(242, 106, 27, .45) 100%),
+    var(--asm-login-photo) center / cover no-repeat fixed,
+    var(--asm-brown-800);
+}
+.asm-login .content-wrapper {
+  /* La carte de connexion reste claire quel que soit le thème :
+     on fixe donc des couleurs de texte foncées et bien contrastées. */
+  --w-color-surface-page: var(--asm-cream);
+  --w-color-surface-field: #fff;
+  --w-color-surface-field-inactive: #f3e7dc;
+  --w-color-text-label: #1d1612;
+  --w-color-text-context: #1d1612;
+  --w-color-text-meta: #5c4f47;
+  --w-color-text-placeholder: #8a7b71;
+  --w-color-text-link-default: var(--asm-orange-600);
+  --w-color-border-field-default: #d8c9bd;
+  --w-color-border-field-hover: var(--asm-orange);
+  color: #1d1612;
+  background: var(--asm-cream);
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6);
+  max-width: 30rem;
+  margin-bottom: 6vh;
+}
+.asm-login h1 { margin-bottom: 1.75rem; }
+.asm-login__head { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.asm-login__eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: "Inter", sans-serif; font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--asm-orange-600); margin-top: 10px;
+}
+.asm-login__eyebrow::before, .asm-login__eyebrow::after { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+.asm-login__title { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 2rem; color: var(--asm-brown-900); line-height: 1; }
+.asm-login .w-field__input input, .asm-login input[type=text], .asm-login input[type=password], .asm-login input[type=email] {
+  border-radius: 12px; border-color: #d8c9bd; background: #fff; color: #1d1612;
+}
+.asm-login .w-field__label, .asm-login label, .asm-login .remember-me { color: #1d1612; }
+.asm-login input:focus { border-color: var(--asm-orange); box-shadow: 0 0 0 4px #fde7d8; outline: none; }
+.asm-login .button {
+  background: var(--asm-orange); border-color: var(--asm-orange); color: #fff;
+  min-height: 52px; box-shadow: 0 10px 24px -10px rgba(242, 106, 27, .7);
+}
+.asm-login .button:hover { background: var(--asm-orange-600); border-color: var(--asm-orange-600); }
+.asm-login .reset-password { color: var(--asm-orange-600); font-weight: 600; }
+.asm-login__foot {
+  margin: 1.75rem 0 0; text-align: center; font-family: "Archivo", sans-serif; font-style: italic;
+  color: #7a6d64; font-size: .95rem;
+}
+/* Nom dans le logo : clair sur fond sombre */
+.w-theme-dark .asm-brand__text strong { color: #fbf4ee; }
+@media (prefers-color-scheme: dark) { .w-theme-system .asm-brand__text strong { color: #fbf4ee; } }
+.asm-login .asm-brand__text strong { color: var(--asm-brown-900); }
+
+/* ---------- Lisibilité générale (thème clair) ---------- */
+:root:not(.w-theme-dark) input:not([type=checkbox]):not([type=radio]),
+:root:not(.w-theme-dark) textarea,
+:root:not(.w-theme-dark) select { color: #1d1612; background-color: #fff; }
+:root:not(.w-theme-dark) .w-dashboard h1,
+:root:not(.w-theme-dark) .w-header__title,
+:root:not(.w-theme-dark) .w-label-1 { color: #2a1a12; }
+
+/* Liste des pages / tableaux */
+:root:not(.w-theme-dark) .listing .title,
+:root:not(.w-theme-dark) .listing .title a,
+:root:not(.w-theme-dark) .listing .title-wrapper a { color: #2a1a12; font-weight: 600; }
+:root:not(.w-theme-dark) .listing .title-wrapper a:hover,
+:root:not(.w-theme-dark) .listing .title a:hover { color: #d9560c; }
+:root:not(.w-theme-dark) .listing thead,
+:root:not(.w-theme-dark) .listing thead th { background: #fbf4ee; color: #2a1a12; }
+:root:not(.w-theme-dark) .listing thead th,
+:root:not(.w-theme-dark) .listing thead th a,
+:root:not(.w-theme-dark) .listing thead th button,
+:root:not(.w-theme-dark) .listing thead .w-label-3,
+:root:not(.w-theme-dark) .w-label-3 { color: #2a1a12; }
+:root:not(.w-theme-dark) .listing td { color: #3b2f28; }
+
+/* ---------- Cases à cocher et boutons radio ---------- */
+:root:not(.w-theme-dark) input[type=checkbox],
+:root:not(.w-theme-dark) input[type=radio] {
+  background-color: #fff;
+  border: 2px solid #b8a597;
+  color: #fff; /* couleur de la coche */
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+:root:not(.w-theme-dark) input[type=checkbox]:hover,
+:root:not(.w-theme-dark) input[type=radio]:hover { border-color: #f26a1b; }
+:root:not(.w-theme-dark) input[type=checkbox]:checked {
+  background-color: #f26a1b; border-color: #f26a1b; color: #fff;
+}
+:root:not(.w-theme-dark) input[type=radio]:checked { border-color: #f26a1b; color: #f26a1b; }
+:root:not(.w-theme-dark) input[type=checkbox]:focus-visible,
+:root:not(.w-theme-dark) input[type=radio]:focus-visible { box-shadow: 0 0 0 4px #fde7d8; outline: 2px solid #f26a1b; outline-offset: 1px; }
+:root:not(.w-theme-dark) input[type=checkbox][disabled] { background-color: #f3e7dc; border-color: #d9cbbf; }
+
+/* ---------- Œil du mot de passe ---------- */
+.asm-pw-wrap { position: relative; display: block; }
+.asm-pw-wrap input { padding-inline-end: 3.25rem !important; }
+.asm-pw-toggle {
+  position: absolute; top: 50%; right: .5rem; transform: translateY(-50%);
+  width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+  border: 0; border-radius: 999px; background: transparent; color: #533526; cursor: pointer;
+}
+.asm-pw-toggle:hover { color: #d9560c; background: #fde7d8; }
+.asm-pw-toggle:focus-visible { outline: 2px solid #f26a1b; outline-offset: 1px; }
+.asm-pw-toggle svg { width: 1.25rem; height: 1.25rem; }
+.asm-pw-toggle .eye-off { display: none; }
+.asm-pw-toggle[aria-pressed="true"] .eye { display: none; }
+.asm-pw-toggle[aria-pressed="true"] .eye-off { display: block; }

@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load wagtailcore_tags site_tags %}
+{% block content %}
+{% for block in page.body %}{% include_block block %}{% endfor %}
+<section class="section"{% if page.form_anchor %} id="{{ page.form_anchor }}" style="scroll-margin-top:100px"{% endif %}>
+  <div class="container{% if page.layout == 'side' %} contact-layout{% endif %}"{% if page.layout == 'center' %} style="max-width:860px"{% endif %}>
+    {% if page.layout == 'side' %}
+    <div class="reveal">{% for block in page.aside %}{% include_block block %}{% endfor %}</div>
+    {% endif %}
+    <div class="form-card reveal{% if page.layout == 'side' %} reveal-d1{% endif %}">
+      {% if page.form_eyebrow %}<span class="eyebrow">{{ page.form_eyebrow }}</span>{% endif %}
+      {% if page.layout == 'center' %}<h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">{{ page.form_title }}</h2>{% else %}<h3 style="font-size:1.6rem">{{ page.form_title }}</h3>{% endif %}
+      {% if page.form_intro %}<p style="color:var(--muted)">{{ page.form_intro }}</p>{% endif %}
+      {% if form_submitted %}
+        <p class="form-success is-visible" role="status">{{ page.thank_you_text }}</p>
+      {% endif %}
+      <form class="form" data-validate data-server novalidate method="post" action="{% pageurl page %}#{{ page.form_anchor }}">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<p class="field has-error"><span class="error">{{ form.non_field_errors|join:" " }}</span></p>{% endif %}
+        {% for field in form.visible_fields %}
+          {% if field.field.widget.input_type == "checkbox" %}
+          <label class="consent">{{ field }} {{ field.label }}</label>
+          {% else %}
+          <div class="field{% if field.errors %} has-error{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}
+            <span class="error">{% if field.errors %}{{ field.errors|join:" " }}{% else %}Merci de remplir ce champ.{% endif %}</span>
+          </div>
+          {% endif %}
+        {% endfor %}
+        {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+        {% if page.consent_text %}<label class="consent"><input type="checkbox" required> {{ page.consent_text }}</label>{% endif %}
+        <button class="btn btn--primary" type="submit">{{ page.submit_label }} <i data-lucide="send"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+{% for block in page.after_body %}{% include_block block %}{% endfor %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% load wagtailcore_tags wagtailimages_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container split{% if value.reverse %} split--reverse{% endif %}">
+    {% if not value.reverse %}{% include "blocks/_split_media.html" %}{% endif %}
+    <div class="reveal{% if not value.reverse %} reveal-d1{% endif %}">
+      {% if value.eyebrow %}<span class="eyebrow">{{ value.eyebrow }}</span>{% endif %}
+      {% if value.title %}{% if value.small_title %}<h3 style="font-size:1.6rem">{{ value.title }}</h3>{% else %}<h2{% if value.layout.background == 'brown' %} style="color:#fff"{% endif %}>{{ value.title }}</h2>{% endif %}{% endif %}
+      {% if value.lead %}<p class="lead">{{ value.lead }}</p>{% endif %}
+      {% if value.text %}{{ value.text|richtext }}{% endif %}
+      {% if value.checklist %}<ul class="check-list"{% if value.layout.background == 'brown' %} style="color:#eedcd0"{% endif %}>{% for item in value.checklist %}<li><span>{{ item|boldstars }}</span></li>{% endfor %}</ul>{% endif %}
+      {% include "blocks/_button.html" with b=value.button %}
+    </div>
+    {% if value.reverse %}{% include "blocks/_split_media.html" %}{% endif %}
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{% if head.title %}
+<div class="section-head">
+  <div>
+    {% if head.eyebrow %}<span class="eyebrow">{{ head.eyebrow }}</span>{% endif %}
+    <h2{% if layout.background == 'brown' %} style="color:#fff"{% endif %}>{{ head.title }}</h2>
+  </div>
+  {% if head.button.label %}{% include "blocks/_button.html" with b=head.button %}{% elif head.text %}<p>{{ head.text }}</p>{% endif %}
+</div>
+{% elif head.eyebrow %}<span class="eyebrow">{{ head.eyebrow }}</span>{% endif %}

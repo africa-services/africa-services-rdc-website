@@ -1,0 +1,20 @@
+{% load site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    {% if value.show_filters %}
+    <div class="filters" data-filters="pubs-{{ block.id|default:'all' }}" role="group" aria-label="Filtrer les publications">
+      <button class="filter is-active" data-cat="all" aria-pressed="true">Tout <span class="count"></span></button>
+      {% for key, label in filters %}<button class="filter" data-cat="{{ key }}" aria-pressed="false">{{ label }} <span class="count"></span></button>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="pubs"{% if value.show_filters %} data-filter-group="pubs-{{ block.id|default:'all' }}"{% endif %}>
+      {% for p in items %}
+      <article class="pub{% if p.category != 'report' %} pub--{{ p.category }}{% endif %}" data-filter-item data-cat="{{ p.category }}">
+        <div class="pub__cover"><small>{{ p.cover_small }}</small><b>{{ p.cover_title }}</b></div>
+        <div><h3>{{ p.title }}</h3>{% if p.summary %}<p>{{ p.summary }}</p>{% endif %}<div class="pub__meta"><span class="pub__type">{{ p.type_label }}</span>{% if p.info %}<span>{{ p.info }}</span>{% endif %}<a href="{{ p.href }}" class="link-arrow">Télécharger <i data-lucide="download"></i></a></div></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

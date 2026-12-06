@@ -1,0 +1,14 @@
+{% load static site_tags %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    <div class="map-wrap">
+      <div id="zones-map" role="region" aria-label="Carte des zones d'intervention"></div>
+      <div class="zone-list" id="zone-list"></div>
+    </div>
+  </div>
+  {{ zones|json_script:"zones-data" }}
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="{% static 'js/map.js' %}" defer></script>

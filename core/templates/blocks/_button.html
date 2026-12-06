@@ -1,0 +1,1 @@
+{% if b.label %}<a href="{{ b.href }}" class="{% if b.style == 'link' %}link-arrow{% else %}btn btn--{{ b.style }}{% if sm %} btn--sm{% endif %}{% if block_btn %} btn--block{% endif %}{% endif %}">{{ b.label }}{% if b.icon %} <i data-lucide="{{ b.icon }}"></i>{% endif %}</a>{% endif %}

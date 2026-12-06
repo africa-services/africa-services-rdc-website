@@ -1,0 +1,7 @@
+{% load wagtailcore_tags site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container"{% if value.narrow %} style="max-width:860px"{% endif %}>
+    {% if value.title %}<h2>{{ value.title }}</h2>{% endif %}
+    <div class="rich-text">{{ value.body|richtext }}</div>
+  </div>
+</section>

@@ -1,0 +1,1 @@
+{% load wagtailcore_tags %}<nav class="breadcrumb" aria-label="Fil d'Ariane"{% if muted %} style="color:var(--muted)"{% endif %}>{% for crumb in page.breadcrumbs %}<a href="{% pageurl crumb %}">{% if crumb.depth == 2 %}Accueil{% else %}{{ crumb.title }}{% endif %}</a><span aria-hidden="true">/</span>{% endfor %}<span>{{ page.title }}</span></nav>

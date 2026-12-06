@@ -1,0 +1,14 @@
+{% load site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    <div class="newsletter reveal">
+      <div><h3>{{ value.title }}</h3>{% if value.text %}<p>{{ value.text }}</p>{% endif %}</div>
+      <form data-validate data-newsletter aria-label="Inscription à la lettre d'information">
+        <label class="sr-only" for="nl-email-{{ block.id|default:'x' }}">Adresse e-mail</label>
+        <input id="nl-email-{{ block.id|default:'x' }}" name="email" type="email" placeholder="Votre adresse e-mail" required>
+        <button class="btn" type="submit">{{ value.button_label }}</button>
+      </form>
+      <p class="form-success" style="grid-column:1/-1;margin:0">{{ value.success_message }}</p>
+    </div>
+  </div>
+</section>

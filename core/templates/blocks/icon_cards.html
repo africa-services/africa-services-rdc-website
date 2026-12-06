@@ -1,0 +1,23 @@
+{% load site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    {% include "blocks/_head.html" with head=value.head layout=value.layout %}
+    {% if value.style == "vm" %}
+    <div class="vm reveal">
+      {% for c in value.items %}<div class="vm__item"{% if c.anchor %} id="{{ c.anchor }}"{% endif %}>{% if c.icon %}<span class="ic"><i data-lucide="{{ c.icon }}"></i></span>{% endif %}<h3>{{ c.title }}</h3>{% if c.text %}<p>{{ c.text }}</p>{% endif %}</div>{% endfor %}
+    </div>
+    {% elif value.style == "values" %}
+    <div class="values">
+      {% for c in value.items %}<div class="value reveal{{ forloop.counter0|delay_class:3 }}"{% if c.anchor %} id="{{ c.anchor }}"{% endif %}>{% if c.icon %}<div class="ic"><i data-lucide="{{ c.icon }}"></i></div>{% endif %}<h3>{{ c.title }}</h3>{% if c.text %}<p>{{ c.text }}</p>{% endif %}</div>{% endfor %}
+    </div>
+    {% elif value.style == "steps" %}
+    <div class="steps">
+      {% for c in value.items %}<div class="step reveal{{ forloop.counter0|delay_class:4 }}"{% if c.anchor %} id="{{ c.anchor }}"{% endif %}><h3>{{ c.title }}</h3>{% if c.text %}<p>{{ c.text }}</p>{% endif %}</div>{% endfor %}
+    </div>
+    {% else %}
+    <div class="{% if value.style == 'ways3' %}cards-3{% else %}ways{% endif %}">
+      {% for c in value.items %}<div class="way reveal{% if value.style == 'ways3' %}{{ forloop.counter0|delay_class:3 }}{% else %}{{ forloop.counter0|delay_class:4 }}{% endif %}"{% if c.anchor %} id="{{ c.anchor }}"{% endif %}>{% if c.icon %}<span class="ic"><i data-lucide="{{ c.icon }}"></i></span>{% endif %}<h3>{{ c.title }}</h3>{% if c.text %}<p>{{ c.text|linebreaksbr }}</p>{% endif %}{% if c.link.label %}<a href="{{ c.link.href }}" class="link-arrow">{{ c.link.label }} <i data-lucide="arrow-right"></i></a>{% endif %}</div>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

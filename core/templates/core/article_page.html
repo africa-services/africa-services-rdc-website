@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+<section class="page-hero">
+  {% if page.image %}{% image page.image width-1800 class="page-hero__img" alt="" %}{% endif %}
+  <div class="container">
+    {% include "blocks/_breadcrumb.html" %}
+    <span class="eyebrow">{{ page.label }}</span>
+    <h1><span class="mark">{{ page.title }}</span></h1>
+    <p>{{ page.date|date:"j b Y" }}{% if page.place %} · {{ page.place }}{% endif %}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container article" style="max-width:820px">
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+    <div class="rich-text">{{ page.body|richtext }}</div>
+    {% with parent=page.get_parent %}<p style="margin-top:40px"><a class="link-arrow" href="{% pageurl parent %}"><i data-lucide="arrow-left"></i>Toutes les actualités</a></p>{% endwith %}
+  </div>
+</section>
+{% for block in page.extra %}{% include_block block %}{% endfor %}
+{% endblock %}

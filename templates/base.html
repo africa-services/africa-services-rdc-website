@@ -1,0 +1,34 @@
+{% load static wagtailcore_tags wagtailimages_tags site_tags %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% with s=settings.core.SiteSettings %}
+  <title>{% block title %}{% if page %}{% if page.seo_title %}{{ page.seo_title }}{% elif page.depth <= 2 %}{{ s.name }} — {{ s.slogan_fr }}{% else %}{{ page.title }} — {{ s.name }}{% endif %}{% else %}{{ s.name }}{% endif %}{% endblock %}</title>
+  {% if page.search_description %}<meta name="description" content="{{ page.search_description }}">{% endif %}
+  <meta property="og:title" content="{% if page %}{{ page.title }}{% else %}{{ s.name }}{% endif %}">
+  <meta property="og:description" content="{% if page.search_description %}{{ page.search_description }}{% else %}{{ s.slogan_fr }}{% endif %}">
+  {% endwith %}
+  <meta name="theme-color" content="#3b261b">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}" data-newsletter-url="{% url 'newsletter_subscribe' %}">
+  {% csrf_token %}
+  {% include "includes/header.html" %}
+  <main id="main">
+    {% brand_mentions %}{% block content %}{% endblock %}{% endbrand_mentions %}
+  </main>
+  {% include "includes/footer.html" %}
+  {% if request.user.is_authenticated and request.user.is_staff and page.pk %}
+  <a class="edit-page" href="{% url 'wagtailadmin_pages:edit' page.pk %}"><i data-lucide="pencil"></i>Modifier cette page</a>
+  {% endif %}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

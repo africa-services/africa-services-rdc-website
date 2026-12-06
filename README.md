@@ -1,52 +1,69 @@
-# Africa Services RDC — site web
+# Africa Services Mission — site web (Wagtail)
 
-Site statique (HTML / CSS / JS, sans build) d'Africa Services RDC (AFSRDC).
+Site d'Africa Services Mission (ASM), géré avec [Wagtail](https://wagtail.org) (Django).
 *Restaurer les vies et transformer les communautés — Restoring Lives and Transforming Communities.*
 
-## Aperçu local
+Toutes les pages sont modifiables dans l'administration : chaque page est une suite de **sections**
+(bandeau, chiffres, image + texte, cartes, projets, actualités, FAQ, appel à l'action…) que l'on peut
+modifier, réordonner, ajouter ou supprimer.
 
-```bash
-python -m http.server 8765
+## Installation (Windows)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py seed_site          # importe le contenu et les photos d'origine
+.venv\Scripts\python manage.py createsuperuser    # compte d'administration
+.venv\Scripts\python manage.py runserver
 ```
 
-Puis ouvrir http://127.0.0.1:8765
+- Site : http://127.0.0.1:8000
+- Administration : http://127.0.0.1:8000/admin/
+
+`seed_site --reset` supprime et recrée tout le contenu (les modifications faites dans l'admin sont perdues).
+
+## Où modifier quoi dans l'admin
+
+| Élément | Emplacement |
+|---|---|
+| Textes, photos et sections d'une page | **Pages** → choisir la page → onglet Contenu |
+| Ordre et libellés du menu principal | **Pages** : ordre des pages sous « Accueil » + case « Afficher dans les menus » (onglet Promotion) |
+| Téléphone, e-mail, adresse, réseaux, slogans, colonnes du pied de page | **Paramètres → Site ASM** |
+| Projets (cartes, montants collectés, statut) | **Contenus du site → Projets** |
+| Publications (fichiers PDF à télécharger) | **Contenus du site → Publications** (+ **Documents**) |
+| Zones de la carte | **Contenus du site → Zones de la carte** |
+| Actualités | **Pages → Actualités** → ajouter une page enfant « Actualité » |
+| Messages reçus (Contact, S'impliquer) | **Formulaires** |
+| Abonnés à la lettre | **Contenus du site → Abonnés newsletter** |
+
+Les champs des formulaires Contact et S'impliquer se modifient sur la page elle-même. Pour recevoir chaque
+message par e-mail, renseigner l'adresse de destination dans le bloc « Notification par e-mail » et
+configurer un serveur SMTP (variables `DJANGO_EMAIL_BACKEND`, etc. ; par défaut les e-mails s'affichent dans
+la console).
 
 ## Structure
 
-| Fichier | Rôle |
+| Chemin | Rôle |
 |---|---|
-| `index.html` | Accueil |
-| `a-propos.html` | Vision, mission, objectifs, valeurs, approche |
-| `ce-que-nous-faisons.html` | Les 5 domaines d'intervention |
-| `projets.html` | Projets (filtres) + carte des zones |
-| `actualites.html` | Actualités et témoignages |
-| `publications.html` | Rapports, études, plaidoyer, guides |
-| `contact.html` | Coordonnées, formulaire, carte, FAQ |
-| `faire-un-don.html` | Don ponctuel / mensuel |
-| `s-impliquer.html` | Get Involved |
-| `credits.html` | Crédits et licences des photos |
-| `assets/css/style.css` | Système de design (couleurs, typographie, composants) |
-| `assets/js/main.js` | En-tête, menu, pied de page, animations, formulaires, don |
-| `assets/js/map.js` | Carte des zones d'intervention (Leaflet) |
-| `assets/img/` | Photos (+ `credits.json`) |
+| `asm/settings/` | Réglages Django (`dev` par défaut, `production` pour la mise en ligne) |
+| `core/models.py` | Pages (Accueil, Contenu, Formulaire, Actualités), paramètres du site, projets, publications, zones |
+| `core/blocks.py` | Sections disponibles dans l'éditeur |
+| `core/templates/blocks/` | Rendu HTML de chaque section |
+| `core/management/commands/seed_site.py` | Import du contenu d'origine |
+| `core/wagtail_hooks.py` | Thème de l'admin, menu « Contenus du site » |
+| `templates/` | Gabarit général, en-tête, pied de page, pages d'erreur |
+| `templates/wagtailadmin/` | Habillage ASM de l'administration (connexion, logo, titre) |
+| `assets/` | Fichiers statiques : CSS, JS, photos d'origine, thème de l'admin (`assets/admin/admin.css`) |
 
-## À personnaliser
+## Mise en ligne
 
-- **Coordonnées** (téléphone, e-mail, adresse, réseaux) : objet `ORG` en haut de `assets/js/main.js`, ainsi que `contact.html` et `faire-un-don.html`.
-- **Zones de la carte** : liste `ZONES` dans `assets/js/map.js`.
-- **Formulaires** : ajouter `data-endpoint="https://formspree.io/f/VOTRE_ID"` sur les balises `<form data-validate>`.
-- **Paiement** : brancher la solution choisie sur le bouton `[data-total]` de `faire-un-don.html`.
-- **Contenus d'exemple** : chiffres, projets, actualités, témoignages et publications sont fictifs.
-
-## Déploiement GitHub Pages
-
-1. Créer un dépôt sur GitHub, puis :
-   ```bash
-   git remote add origin https://github.com/<compte>/<depot>.git
-   git push -u origin main
-   ```
-2. Sur GitHub : **Settings → Pages → Source : Deploy from a branch → `main` / `(root)`**.
+Le site a besoin d'un serveur Python (il n'est plus compatible avec GitHub Pages). Variables à définir :
+`DJANGO_SETTINGS_MODULE=asm.settings.production`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`,
+`DJANGO_CSRF_TRUSTED_ORIGINS`, `WAGTAILADMIN_BASE_URL`. Puis `python manage.py collectstatic`.
+Les fichiers envoyés par l'admin (photos, documents) sont stockés dans `media/`.
 
 ## Photos
 
-Photos d'illustration issues de Wikimedia Commons, sous licences libres (CC BY, CC BY-SA, CC0) : voir `credits.html`.
+Photos d'illustration issues de Wikimedia Commons, sous licences libres (CC BY, CC BY-SA, CC0) :
+voir la page « Crédits photos ».

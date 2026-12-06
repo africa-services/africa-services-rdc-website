@@ -1,0 +1,4 @@
+{% load wagtailimages_tags %}<div class="split__media reveal{% if value.reverse %} reveal-d1{% endif %}">
+  {% image value.image width-1200 alt=value.image_alt loading="lazy" %}
+  {% if value.float_title %}<div class="float-card"><strong>{{ value.float_title }}</strong>{% if value.float_text %}<span>{{ value.float_text }}</span>{% endif %}</div>{% endif %}
+</div>

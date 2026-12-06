@@ -3,3 +3,12 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Python / Django / Wagtail
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+.env

@@ -1,0 +1,8 @@
+{% load site_tags %}
+<section{% section_attrs value.layout %}>
+  <div class="container">
+    <div class="stats{% if value.items|length == 3 %} stats--3{% endif %}">
+      {% for st in value.items %}{% include "blocks/_stat.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
