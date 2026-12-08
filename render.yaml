@@ -24,3 +24,14 @@ services:
         value: /var/data/media
       - key: SERVE_MEDIA
         value: "1"
+      # Migration en cours : base Postgres disponible pour y copier le contenu,
+      # le site continue d'utiliser SQLite (DATABASE_URL) jusqu'à la bascule.
+      - key: POSTGRES_URL
+        fromDatabase:
+          name: africa-services-db
+          property: connectionString
+
+databases:
+  - name: africa-services-db
+    plan: basic-256mb
+    region: frankfurt

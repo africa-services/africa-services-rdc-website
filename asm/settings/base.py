@@ -80,7 +80,9 @@ WSGI_APPLICATION = "asm.wsgi.application"
 
 # DATABASE_URL (ex. sqlite:////var/data/db.sqlite3 sur Render) ; SQLite local par défaut.
 DATABASES = {
-    "default": dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=600)
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=600, conn_health_checks=True
+    )
 }
 
 AUTH_PASSWORD_VALIDATORS = [
