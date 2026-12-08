@@ -5,8 +5,10 @@ services:
     plan: starter            # un disque persistant exige une offre payante
     region: frankfurt
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    # Le disque n'est monté qu'au démarrage : migrations et contenu initial se font ici.
-    startCommand: python manage.py migrate --noinput && python manage.py seed_site && gunicorn asm.wsgi:application --workers 2 --timeout 120
+    # Base PostgreSQL : les migrations s'appliquent avant la mise en service de chaque version.
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn asm.wsgi:application --workers 2 --timeout 120
+    # Disque persistant : médias (photos, documents envoyés depuis l'admin).
     disk:
       name: data
       mountPath: /var/data
@@ -18,18 +20,15 @@ services:
         value: asm.settings.production
       - key: DJANGO_SECRET_KEY
         generateValue: true
+      # Retour arrière possible : value: sqlite:////var/data/db.sqlite3 (base conservée sur le disque)
       - key: DATABASE_URL
-        value: sqlite:////var/data/db.sqlite3
+        fromDatabase:
+          name: africa-services-db
+          property: connectionString
       - key: MEDIA_ROOT
         value: /var/data/media
       - key: SERVE_MEDIA
         value: "1"
-      # Migration en cours : base Postgres disponible pour y copier le contenu,
-      # le site continue d'utiliser SQLite (DATABASE_URL) jusqu'à la bascule.
-      - key: POSTGRES_URL
-        fromDatabase:
-          name: africa-services-db
-          property: connectionString
 
 databases:
   - name: africa-services-db
