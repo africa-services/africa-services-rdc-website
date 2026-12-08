@@ -21,8 +21,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const map = L.map(el, { scrollWheelZoom: false });
   map.fitBounds(ZONES.map((z) => [z.lat, z.lng]), { padding: [60, 60], maxZoom: 7 });
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  // Les serveurs de tuiles OpenStreetMap exigent l'en-tête Referer (règlement d'usage) :
+  // sans lui, ils renvoient une image « Access blocked ».
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
+    referrerPolicy: "strict-origin-when-cross-origin",
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
 

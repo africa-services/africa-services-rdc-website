@@ -55,6 +55,10 @@ MIDDLEWARE = [
     "wagtail.contrib.redirects.middleware.RedirectMiddleware",
 ]
 
+# Django envoie « same-origin » par défaut : le navigateur n'indique alors plus l'origine
+# du site aux services externes, et OpenStreetMap bloque les tuiles de la carte.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
 ROOT_URLCONF = "asm.urls"
 
 TEMPLATES = [
